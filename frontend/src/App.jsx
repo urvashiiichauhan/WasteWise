@@ -5,7 +5,7 @@ import Hero from './components/Hero'
 import FeatureCard from './components/FeatureCard'
 import Footer from './components/Footer'
 import Dashboard from './pages/Dashboard'
-
+import Inventory from './pages/Inventory'
 function Home() {
   const features = [
     {
@@ -108,6 +108,16 @@ function App() {
             </>
           }
         />
+        <Route
+  path="/inventory"
+  element={
+    <>
+      <Navbar />
+      <Inventory />
+      <Footer />
+    </>
+  }
+/>
       </Routes>
     </BrowserRouter>
   )

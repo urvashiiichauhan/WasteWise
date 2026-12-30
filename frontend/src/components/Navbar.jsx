@@ -22,6 +22,9 @@ function Navbar() {
         <Link to="/dashboard" className="hover:text-green-600">
           Dashboard
         </Link>
+        <Link to="/inventory" className="hover:text-green-600">
+  Inventory
+</Link>
 
         <a href="/#about" className="hover:text-green-600">
           About
