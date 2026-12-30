@@ -1,10 +1,12 @@
 
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import FeatureCard from './components/FeatureCard'
 import Footer from './components/Footer'
+import Dashboard from './pages/Dashboard'
 
-function App() {
+function Home() {
   const features = [
     {
       icon: "📦",
@@ -29,10 +31,8 @@ function App() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#f8faf6] text-[#183b2b]">
-
+    <>
       <Navbar />
-
       <Hero />
 
       <section id="features" className="bg-white px-6 md:px-16 py-20">
@@ -48,12 +48,7 @@ function App() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
           {features.map((feature) => (
-            <FeatureCard
-              key={feature.title}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-            />
+            <FeatureCard key={feature.title} {...feature} />
           ))}
         </div>
       </section>
@@ -88,14 +83,33 @@ function App() {
         <p className="mt-5 text-green-100">
           Make every ingredient count. Start your smarter journey with WasteWise.
         </p>
-        <button className="mt-8 bg-white text-green-800 px-8 py-3 rounded-full font-semibold hover:bg-green-50">
+        <button className="mt-8 bg-white text-green-800 px-8 py-3 rounded-full font-semibold">
           Get Started →
         </button>
       </section>
 
       <Footer />
+    </>
+  )
+}
 
-    </div>
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/dashboard"
+          element={
+            <>
+              <Navbar />
+              <Dashboard />
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
